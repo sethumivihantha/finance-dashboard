@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinFlow — Sign In</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+          --bg: #0a0e1a; --surface: #111827; --surface2: #1a2235;
+          --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.12);
+          --text: #e8eaf0; --muted: #6b7694;
+          --accent: #4f8ef7; --accent2: #7c3aed; --green: #10d9a0; --red: #f04f5f;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+          font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text);
+          min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+        }
+        body::before {
+          content: ''; position: fixed; inset: 0; z-index: 0;
+          background-image: linear-gradient(rgba(79,142,247,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(79,142,247,0.03) 1px, transparent 1px);
+          background-size: 40px 40px; pointer-events: none;
+        }
+        .left-panel {
+          background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+          display: flex; flex-direction: column; justify-content: space-between;
+          padding: 3rem; position: relative; overflow: hidden;
+        }
+        .left-panel::after {
+          content: ''; position: absolute; bottom: -100px; right: -100px;
+          width: 400px; height: 400px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(79,142,247,0.15) 0%, transparent 70%);
+          pointer-events: none;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .logo-icon {
+          width: 40px; height: 40px; border-radius: 10px;
+          background: linear-gradient(135deg, var(--accent), var(--accent2));
+          display: flex; align-items: center; justify-content: center;
+          font-size: 18px; font-weight: 700; color: #fff;
+        }
+        .logo-name { font-family: 'Playfair Display', serif; font-size: 22px; }
+        .tagline { position: relative; z-index: 1; }
+        .tagline h2 { font-family: 'Playfair Display', serif; font-size: 36px; line-height: 1.25; color: var(--text); margin-bottom: 1rem; }
+        .tagline p { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 340px; }
+        .features { display: flex; flex-direction: column; gap: 14px; }
+        .feature { display: flex; align-items: center; gap: 12px; }
+        .feature-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+        .feature span { font-size: 13px; color: var(--muted); }
+        .right-panel {
+          display: flex; align-items: center; justify-content: center;
+          padding: 2rem; position: relative; z-index: 1;
+        }
+        .form-box { width: 100%; max-width: 400px; }
+        .form-title { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 6px; }
+        .form-sub { font-size: 13px; color: var(--muted); margin-bottom: 2rem; }
+        .field { margin-bottom: 1rem; }
+        .field label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 7px; }
+        .field input {
+          width: 100%; padding: 12px 14px;
+          background: var(--surface2); border: 1px solid var(--border2);
+          border-radius: 10px; color: var(--text); font-size: 14px; font-family: 'DM Sans', sans-serif;
+          outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,142,247,0.12); }
+        .field input::placeholder { color: var(--muted); }
+        .submit-btn {
+          width: 100%; padding: 13px; background: linear-gradient(135deg, var(--accent), var(--accent2));
+          color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 600;
+          cursor: pointer; transition: opacity 0.15s; margin-top: 6px; font-family: 'DM Sans', sans-serif;
+        }
+        .submit-btn:hover { opacity: 0.9; }
+        .divider { display: flex; align-items: center; gap: 12px; margin: 1.25rem 0; }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+        .divider span { font-size: 12px; color: var(--muted); }
+        .switch-link { text-align: center; font-size: 13px; color: var(--muted); }
+        .switch-link a { color: var(--accent); text-decoration: none; font-weight: 500; }
+        .switch-link a:hover { text-decoration: underline; }
+        .error-box { background: rgba(240,79,95,0.1); border: 1px solid rgba(240,79,95,0.25); border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--red); margin-bottom: 1rem; display: none; }
+        @media (max-width: 768px) { body { grid-template-columns: 1fr; } .left-panel { display: none; } }
+    </style>
+</head>
+<body>
+<div class="left-panel">
+    <div class="brand">
+        <div class="logo-icon">F</div>
+        <span class="logo-name">FinFlow</span>
+    </div>
+    <div class="tagline">
+        <h2>Your finances,<br>finally under control.</h2>
+        <p>Track income, expenses, savings goals and debts — all in one beautifully designed dashboard.</p>
+    </div>
+    <div class="features">
+        <div class="feature"><div class="feature-dot"></div><span>Real-time budget tracking</span></div>
+        <div class="feature"><div class="feature-dot" style="background:var(--green);"></div><span>Savings goal progress</span></div>
+        <div class="feature"><div class="feature-dot" style="background:var(--accent2);"></div><span>Debt repayment planner</span></div>
+        <div class="feature"><div class="feature-dot" style="background:var(--amber, #f59e0b);"></div><span>Investment portfolio view</span></div>
+    </div>
+</div>
+<div class="right-panel">
+    <div class="form-box">
+        <div class="form-title">Welcome back</div>
+        <div class="form-sub">Sign in to your FinFlow account</div>
+        <div class="error-box" id="err"></div>
+        <div class="field"><label>Email Address</label><input type="email" id="email" placeholder="you@example.com"></div>
+        <div class="field"><label>Password</label><input type="password" id="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()"></div>
+        <button class="submit-btn" onclick="login()">Sign In →</button>
+        <div class="divider"><span>or</span></div>
+        <div class="switch-link">Don't have an account? <a href="register.html">Create one free</a></div>
+    </div>
+</div>
+<script>
+    async function login() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      if (!email || !password) { showErr('Please fill in all fields.'); return; }
+      const res = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email, password}) });
+      const data = await res.json();
+      if (res.ok) { localStorage.setItem('token', data.token); localStorage.setItem('userName', data.name); window.location.href = 'index.html'; }
+      else showErr(data.error || 'Invalid email or password.');
+    }
+    function showErr(msg) { const e = document.getElementById('err'); e.textContent = msg; e.style.display = 'block'; }
+</script>
+</body>
+</html>
